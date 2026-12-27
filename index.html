@@ -31,6 +31,12 @@
   .copy { width:100%; border:none; border-radius:10px; background:var(--yellow); color:#2b2200; font-weight:bold; font-size:1rem; padding:12px; cursor:pointer; }
   .copy.done { background:#3e8e5a; color:#fff; }
   ol.steps { padding-left:1.3em; margin:6px 0; }
+  .shot { display:block; margin:12px 0; border-radius:10px; overflow:hidden; border:1px solid var(--line); background:#fff; }
+  .shot img { display:block; width:100%; height:auto; }
+  .hero { display:block; max-width:720px; margin:0 auto; padding:14px 14px 0; }
+  .hero img { display:block; width:100%; height:auto; border-radius:12px; box-shadow:0 2px 10px rgba(0,0,0,.12); }
+  .pair { display:grid; grid-template-columns:1fr; gap:10px; }
+  @media (min-width:640px) { .pair { grid-template-columns:1fr 1fr; } .pair .shot { margin:0; } }
   footer { text-align:center; color:var(--muted); font-size:.85rem; padding:10px 14px 30px; }
 </style>
 </head>
@@ -39,6 +45,8 @@
   <h1>Muse超活用講座</h1>
   <p>参加者ページ ／ 2026.12.28</p>
 </header>
+
+<div class="hero"><img src="img/s01.jpg" alt="Muse超活用講座の表紙" width="960" height="540"></div>
 
 <nav>
   <a href="#download-app">① Muse</a>
@@ -54,6 +62,9 @@
   ※個人情報・発注者名・金額・図面は投稿しないでください。
   <p class="id">Jangan unggah data pribadi, nama klien, harga, atau gambar teknik.</p>
 </div>
+<div class="pair">
+<a class="shot" href="img/s26.jpg" target="_blank" rel="noopener"><img src="img/s26.jpg" alt="Museに入れるもの・入れないもの" loading="lazy" width="960" height="540"></a><a class="shot" href="img/s37.jpg" target="_blank" rel="noopener"><img src="img/s37.jpg" alt="必ず守ること" loading="lazy" width="960" height="540"></a>
+</div>
 
 <section id="download-app">
   <h2>① Museをダウンロード</h2>
@@ -63,11 +74,15 @@
   <a class="btn btn-main" href="https://play.google.com/store/apps/details?id=com.facebook.aura" target="_blank" rel="noopener">Androidの方（Google Play）</a>
   <p class="note">アプリ名「Muse from Meta」、提供元「Meta Platforms, Inc.」のものが本物です。よく似た名前のアプリに気をつけてください。<br>
   Nama aplikasi: “Muse from Meta”, dari “Meta Platforms, Inc.”</p>
+  <div class="pair">
+  <a class="shot" href="img/s20.jpg" target="_blank" rel="noopener"><img src="img/s20.jpg" alt="まずは登録してみよう" loading="lazy" width="960" height="540"></a><a class="shot" href="img/s21.jpg" target="_blank" rel="noopener"><img src="img/s21.jpg" alt="最初に全員でする設定" loading="lazy" width="960" height="540"></a>
+  </div>
 </section>
 
 <section id="slides">
   <h2>② 講座スライドを見る</h2>
   <p class="id">Lihat slide kursus</p>
+<a class="shot" href="img/s03.jpg" target="_blank" rel="noopener"><img src="img/s03.jpg" alt="今日の流れ" loading="lazy" width="960" height="540"></a>
   <a class="btn btn-sub" href="https://canva.link/lesv4dk3g4d6aha" target="_blank" rel="noopener">スライドを開く（Canva）</a>
   <p class="note">講師が言うページ番号に合わせて見てください。</p>
 </section>
@@ -75,6 +90,7 @@
 <section id="indonesia">
   <h2>③ インドネシア語サポート</h2>
   <p class="id">Bahasa Indonesia</p>
+  <a class="shot" href="img/s38.jpg" target="_blank" rel="noopener"><img src="img/s38.jpg" alt="外国人材の方の生活サポート" loading="lazy" width="960" height="540"></a>
   <a class="btn btn-sub" href="https://muse.ai/s/suraidopdfnoduo-yan-yu-sapotohua-mian-xfl7goxpih0xtxn/qJ1SEUN1DYQxhJRMaXMNprB6Vxi3B2fbqwQXqlJPNcM" target="_blank" rel="noopener">Buka dukungan Bahasa Indonesia</a>
   <p>講師が言うページ番号に合わせてください。Dengarkanボタンで音声も聞けます。</p>
   <p>Ikuti nomor halaman yang disebutkan pengajar. Tekan tombol Dengarkan untuk mendengar suara.</p>
@@ -84,6 +100,7 @@
   <h2>④ 頼み方集（コピーして使えます）</h2>
   <p class="id">Contoh perintah — tekan “コピー” untuk menyalin</p>
   <p>「コピー」を押して、Museに貼り付けて送ってください。【　】の中は、自分の内容に変えて使えます。</p>
+<a class="shot" href="img/s27.jpg" target="_blank" rel="noopener"><img src="img/s27.jpg" alt="現場でMuseを試す7つの題材" loading="lazy" width="960" height="540"></a>
   <div id="prompt-list"></div>
 </section>
 
@@ -92,6 +109,7 @@
   <p class="id">Unduh materi (PDF)</p>
   <a class="btn btn-main" href="slides.pdf" download>講座スライド（PDF・約6MB）をダウンロード</a>
   <p class="note">スマホに保存しておくと、あとから見返せます。</p>
+  <a class="shot" href="img/s40.jpg" target="_blank" rel="noopener"><img src="img/s40.jpg" alt="今日の講座のあとで" loading="lazy" width="960" height="540"></a>
 </section>
 
 </main>
@@ -162,7 +180,9 @@ PROMPTS.forEach(p => {
       b.textContent = "うまくいかない時は、文を長押ししてコピー";
     });
   });
-  box.append(tag, h, t, b);
+  const a = document.createElement("a"); a.className = "shot"; a.href = "img/s" + String(p.page).padStart(2, "0") + ".jpg"; a.target = "_blank"; a.rel = "noopener";
+  const im = document.createElement("img"); im.src = a.href; im.alt = p.title; im.loading = "lazy"; im.width = 960; im.height = 540; a.appendChild(im);
+  box.append(tag, h, a, t, b);
   if (p.note) { const n = document.createElement("p"); n.className = "note"; n.textContent = p.note; box.appendChild(n); }
   list.appendChild(box);
 });
